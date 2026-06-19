@@ -1,0 +1,408 @@
+/* App.css - Modernized Corporate Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Variables (Clean, High-contrast Excel Aesthetic) */
+.light-theme {
+  --bg-main: #f1f5f9;          /* Soft slate background */
+  --bg-surface: #ffffff;       /* Pure white panels */
+  --bg-hover: #f8fafc;         /* Dynamic hover highlight */
+  --text-main: #0f172a;        /* Deep slate text */
+  --text-muted: #64748b;       /* Subtle detail color */
+  --border-light: #e2e8f0;     /* Soft grid separators */
+  --border-header: #cbd5e1;   /* Structured group separators */
+  --accent-color: #0f172a;     /* Dark luxury accents */
+  --accent-text: #ffffff;
+  --upload-bg: #10b981;        /* Emerald active brand */
+  --upload-hover: #059669;
+  --table-header-bg: #1e3a8a;  /* Premium Navy Main Header */
+  --table-zebra-bg: #f8fafc;
+}
+
+/* Dark Theme Variables (Modern Sleek Cyberpunk Slate) */
+.dark-theme {
+  --bg-main: #090a0f;          /* Super deep dark void */
+  --bg-surface: #12141c;       /* Floating glass panel surface */
+  --bg-hover: #1b1e2a;         /* High visible item highlight */
+  --text-main: #f8fafc;        /* Off-white text */
+  --text-muted: #94a3b8;       /* Silver description markers */
+  --border-light: #1e293b;     /* Slate neon border frames */
+  --border-header: #334155;   
+  --accent-color: #ffffff;
+  --accent-text: #090a0f;
+  --upload-bg: #059669;
+  --upload-hover: #10b981;
+  --table-header-bg: #0f172a;  /* Deep dark matrix command header */
+  --table-zebra-bg: #161923;
+}
+
+/* Base resets & dimensions setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Top Branding Navbar Layout */
+.top-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 65px;
+  padding: 0 28px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 10;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Theme controller button */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.btn-signin {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 14px;
+  transition: var(--transition-smooth);
+}
+.btn-signin:hover { color: var(--text-main); }
+
+.btn-signup {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: var(--transition-smooth);
+}
+.btn-signup:hover { transform: translateY(-1px); opacity: 0.9; }
+
+/* Structural Content Grid Layering */
+.main-layout {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 65px);
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Elegant Minimalist Left Sidebar Menu */
+.left-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--upload-bg);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+  transition: var(--transition-smooth);
+}
+.upload-btn:hover {
+  background-color: var(--upload-hover);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+  transform: translateY(-1px);
+}
+.upload-btn.disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- THE DATA WORKSPACE OVERHAUL --- */
+.content-workspace {
+  flex: 1;
+  background-color: var(--bg-main);
+  padding: 24px;
+  overflow: hidden; 
+  display: block; 
+}
+
+.content-workspace.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Beautiful Empty Canvas Dropzone */
+.excel-drop-zone {
+  text-align: center;
+  max-width: 380px;
+  background: var(--bg-surface);
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 1px dashed var(--border-header);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+}
+.placeholder-icon {
+  color: var(--upload-bg);
+  background: rgba(16, 185, 129, 0.08);
+  padding: 14px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+.excel-drop-zone h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.excel-drop-zone p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+.data-dashboard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Action Toolbar Row Styling */
+.dashboard-action-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-surface);
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+}
+.meta-summary-label { font-size: 14px; color: var(--text-muted); }
+.meta-summary-label strong { color: var(--text-main); }
+
+.download-excel-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0284c7; /* Sky blue actions callout button */
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+  transition: var(--transition-smooth);
+}
+.download-excel-action-btn:hover {
+  background-color: #0369a1;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  transform: translateY(-1px);
+}
+
+/* --- THE VIEWPORT BOUNDING WORKBOOK MATRIX --- */
+.timesheet-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 190px); 
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  background: var(--bg-surface);
+}
+
+.excel-timesheet-table {
+  border-collapse: separate; 
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+}
+
+/* --- THE GRAPHIC TABLE HEADERS MATRIX --- */
+.excel-timesheet-table th {
+  background-color: var(--table-header-bg);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-right: 1px solid var(--border-header);
+  border-bottom: 1px solid var(--border-header);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.central-title { background-color: #1e40af !important; } /* Deep electric sapphire blue */
+.summary-header-block { background-color: #166534 !important; } /* Deep luxurious dark forest green */
+.day-column-header { min-width: 68px; background-color: #334155; } /* Minimal matte charcoal grey items */
+.metric-header { background-color: var(--bg-hover); color: var(--text-main) !important; font-weight: 600; min-width: 75px; }
+
+/* Data Grid Rows View Styles */
+.excel-timesheet-table td {
+  padding: 10px 14px;
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  text-align: center;
+  white-space: nowrap;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+/* Custom Row Alternating Zebra Configuration */
+.excel-timesheet-table tr:nth-child(even) td {
+  background-color: var(--table-zebra-bg);
+}
+
+/* Active Highlight Row Hover Micro-interaction Effect */
+.excel-timesheet-table tr:hover td {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Inline row adjustments definitions */
+.text-left { text-align: left !important; }
+.bold-text { font-weight: 600; color: var(--text-main); }
+.po-cell-width { min-width: 190px; color: var(--text-muted); font-size: 12px; }
+
+/* --- BEAUTIFUL DYNAMIC MATRIX CELL COLOR CODING --- */
+.status-present {
+  color: #166534 !important;
+  background-color: #dcfce7 !important; /* Pastel tint mint green */
+  font-weight: 700;
+}
+.dark-theme .status-present {
+  color: #4ade80 !important;
+  background-color: rgba(22, 101, 52, 0.35) !important;
+}
+
+.status-absent {
+  color: #991b1b !important;
+  background-color: #fee2e2 !important; /* Pastel coral soft red */
+  font-weight: 700;
+}
+.dark-theme .status-absent {
+  color: #f87171 !important;
+  background-color: rgba(153, 27, 27, 0.35) !important;
+}
+
+.status-weekend {
+  color: #854d0e !important;
+  background-color: #fef9c3 !important; /* Soft warm sun wheat amber tint */
+  font-weight: 500;
+}
+.dark-theme .status-weekend {
+  color: #facc15 !important;
+  background-color: rgba(133, 77, 14, 0.35) !important;
+}
+
+.status-empty {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+/* --- THE ANCHORED FREEZE PANES FRAME ENGINE --- */
+.sticky-col {
+  position: sticky;
+  z-index: 2;
+  box-shadow: 2px 0px 0px var(--border-light);
+}
+
+.cell-emp-code {
+  left: 0px;
+  width: 125px;
+  min-width: 125px;
+  max-width: 125px;
+}
+
+.cell-emp-name {
+  left: 125px; /* Offset match width of code column */
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  border-right: 2px solid var(--border-header) !important; /* Heavy panel edge line divider */
+}
+
+/* Layer context stack integration mapping */
+.excel-timesheet-table th.sticky-col {
+  z-index: 4;
+}
+.excel-timesheet-table th.sticky-col.cell-emp-code { background-color: var(--table-header-bg) !important; }
+.excel-timesheet-table th.sticky-col.cell-emp-name { background-color: var(--table-header-bg) !important; }
+
+/* Keep zebra styling solid on frozen panels under parallax scrolls */
+.excel-timesheet-table tr:nth-child(even) .sticky-col {
+  background-color: var(--table-zebra-bg) !important;
+}
+.excel-timesheet-table tr:hover .sticky-col {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Summary Blocks Right Alignment Colors */
+.metric-cell { font-weight: 600; border-left: 1px dashed var(--border-light); }
+.bg-present-light { background-color: rgba(34, 197, 94, 0.05) !important; color: #166534 !important; }
+.bg-absent-light { background-color: rgba(239, 68, 68, 0.05) !important; color: #991b1b !important; }
+.bg-weekend-light { background-color: rgba(234, 179, 8, 0.05) !important; color: #854d0e !important; }
+.bg-gray-light { background-color: rgba(148, 163, 184, 0.04) !important; color: var(--text-muted) !important; }
+
+.dark-theme .bg-present-light { color: #4ade80 !important; }
+.dark-theme .bg-absent-light { color: #f87171 !important; }
+.dark-theme .bg-weekend-light { color: #facc15 !important; }
